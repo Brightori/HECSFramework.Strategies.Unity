@@ -9,7 +9,7 @@ namespace Components
     {
         public StrategyIdentifier StrategyIdentifier;
 
-        public void Action(Entity entity)
+        public void Action(Entity entity, Entity target = null)
         {
             if (entity.TryGetComponent(out StrategiesToIdentifierComponent strategiesToIdentifierComponent))
             {
