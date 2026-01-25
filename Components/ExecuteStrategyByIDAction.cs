@@ -11,12 +11,14 @@ namespace Components
 
         public void Action(Entity entity, Entity target = null)
         {
-            if (entity.TryGetComponent(out StrategiesToIdentifierComponent strategiesToIdentifierComponent))
+            var currentEntity = target != null ? target : entity;
+            
+            if (currentEntity.TryGetComponent(out StrategiesToIdentifierComponent strategiesToIdentifierComponent))
             {
-                strategiesToIdentifierComponent.ExecuteStrategy(StrategyIdentifier, entity);
+                strategiesToIdentifierComponent.ExecuteStrategy(StrategyIdentifier, currentEntity);
             }
             else
-                HECSDebug.LogError($"we dont have need component {nameof(StrategiesToIdentifierComponent)} on {entity.ID}");
+                HECSDebug.LogError($"we dont have need component {nameof(StrategiesToIdentifierComponent)} on {currentEntity.ID}");
         }
     }
 }
