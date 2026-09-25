@@ -29,7 +29,7 @@ public class GenerateGetNodeForComponentWindow : OdinEditorWindow
 
     private IEnumerable<Type> GetComponents()
     {
-        var components = new TypesProvider().TypeToComponentIndex.Keys.ToList();
+        var components = TypesMap.ComponentTypes.ToList();
         return components;
     }
 
