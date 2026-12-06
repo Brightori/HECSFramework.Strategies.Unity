@@ -9,6 +9,7 @@ namespace Components
     public sealed class SphereCastContext : BaseComponent
     {
         public HECSList<Entity> Entities = new HECSList<Entity>(16);
+        [NonSerialized]
         public RaycastHit[] RaycastHits = new RaycastHit[16];
 
         public void CheckCount(int count) 
